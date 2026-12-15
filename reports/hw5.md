@@ -1,10 +1,10 @@
-# Assignment 5 — Visualization
+# ASSIGNMENT 05 / VISUALIZATION
 
 [원본 PDF 전체 보기 (15쪽)](hw5.pdf)
 
 ## Cocktail Recipes!
 
-9종 칵테일 레시피의 재료 비율과 총용량을 원형 그래프로 표현한 데이터 시각화.
+칵테일 레시피의 재료 비율과 총용량을 원형 그래프로 표현한 데이터 시각화 그래픽.
 
 [작품 실행](../assignment5/) · [포트폴리오](../index.html)
 

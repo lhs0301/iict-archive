@@ -1,7 +1,23 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cocktail Recipes!</title><link rel="stylesheet" href="../portfolio.css"></head><body><main><nav><a href="../index.html">← 아카이브</a><a href="../assignment5/">작품 실행 ↗</a><a href="hw5.md">Markdown 원문</a><a href="hw5.pdf" target="_blank" rel="noopener">원본 PDF 전체 보기 (15쪽) ↗</a></nav><article><h1>Assignment 5 — Visualization</h1>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cocktail Recipes!</title>
+  <link rel="stylesheet" href="../portfolio.css">
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="../index.html">← 아카이브</a>
+      <a href="../assignment5/">작품 실행 ↗</a>
+      <a href="hw5.md">Markdown 원문</a>
+      <a href="hw5.pdf" target="_blank" rel="noopener">원본 PDF 전체 보기 (15쪽) ↗</a>
+    </nav>
+    <article>
+<h1>ASSIGNMENT 05 / VISUALIZATION</h1>
 <h2>Cocktail Recipes!</h2>
-<p>9종 칵테일 레시피의 재료 비율과 총용량을 원형 그래프로 표현한 데이터 시각화.</p>
+<p>칵테일 레시피의 재료 비율과 총용량을 원형 그래프로 표현한 데이터 시각화 그래픽.</p>
 <p><a href="../assignment5/">작품 실행</a> · <a href="../index.html">포트폴리오</a></p>
 <h2>1. 데이터와 시각화</h2>
 <p>9종류의 칵테일 레시피를 엑셀에 입력하여 CSV 데이터로 제작하였다. 각 파일에는 <code>ingredient</code>(재료 식별자), <code>amount</code>(용량) 열이 있다. 원의 면적은 총용량, 부채꼴의 각도는 재료의 용량 비율을 나타낸다. 동일한 재료는 모든 그래프에서 동일한 RGB 색상을 사용한다.</p>
@@ -115,4 +131,7 @@ let angle = TWO_PI * item.ml / c.total;
 <p>원형 그래프에 마우스를 올리면 칵테일별 가니시가 나타난다. P 키를 누르면 <code>saveCanvas()</code>를 통해 현재 화면을 <code>cocktail.jpg</code>로 저장한다.</p>
 <hr />
 <p>기존 제출 보고서를 바탕으로 웹 열람용 마크다운으로 재구성하였다.</p>
-</article></main></body></html>
+    </article>
+  </main>
+</body>
+</html>
