@@ -11,7 +11,6 @@
     <nav>
       <a href="../index.html">← 아카이브</a>
       <a href="../assignment1/">작품 실행 ↗</a>
-      <a href="hw1.md">Markdown 원문</a>
       <a href="hw1.pdf" target="_blank" rel="noopener">원본 PDF 전체 보기 (4쪽) ↗</a>
     </nav>
     <article>
@@ -22,12 +21,12 @@
 <h2>1. 작품 소개</h2>
 <p>2026년 9월 11일 촬영한 Dirty Martini 사진을 참고하여, 마티니 잔과 올리브, 칵테일 픽이 놓인 장면을 p5.js의 기본 도형으로 표현했다.</p>
 <p><img src="images/hw1-p01.png" alt="참고 사진과 완성 작품" /></p>
-<p><em>참고 사진과 완성 작품 (기존 보고서 1쪽)</em></p>
+<p><em>참고 사진과 완성 작품</em></p>
 <h2>2. 구현 과정</h2>
 <h3>배경과 테이블</h3>
 <p><code>createCanvas(400, 600)</code>으로 세로 2:3 비율의 캔버스를 생성한다. <code>background(50, 30, 20)</code>으로 짙은 갈색 벽을 표현하고, <code>noStroke()</code>와 <code>fill(150, 72, 35)</code>, <code>quad()</code>를 사용하여 붉은 갈색의 사다리꼴 테이블을 그린다.</p>
 <p><img src="images/hw1-p02.png" alt="배경 및 테이블" /></p>
-<p><em>배경 및 테이블 (기존 보고서 2쪽)</em></p>
+<p><em>배경 및 테이블</em></p>
 <h3>마티니 잔</h3>
 <ul>
 <li>베이스: <code>ellipse(200, 520, 150, 45)</code>로 옅은 노란빛 타원을 생성한다.</li>
@@ -35,11 +34,11 @@
 <li>보울: <code>strokeWeight(3)</code>과 <code>line()</code> 두 개로 V자 형태를 표현한다.</li>
 </ul>
 <p><img src="images/hw1-p03.png" alt="마티니 잔" /></p>
-<p><em>마티니 잔 (기존 보고서 3쪽)</em></p>
+<p><em>마티니 잔</em></p>
 <h3>음료, 올리브, 칵테일 픽</h3>
 <p><code>fill(240, 240, 200, 180)</code>과 <code>quad()</code>로 옅은 초록빛 음료를 표현한다. 올리브는 <code>translate(205, 280)</code>, <code>rotate(0.5)</code>, <code>ellipse(0, 0, 38, 50)</code>을 사용하여 기울어진 타원으로 제작하고 <code>push()</code>와 <code>pop()</code>으로 좌표계 변환을 구분한다. 칵테일 픽의 샤프트는 <code>line(210, 275, 290, 105)</code>, 헤드는 <code>ellipse(290, 105, 15, 15)</code>로 표현한다.</p>
 <p><img src="images/hw1-p04.png" alt="최종 그래픽" /></p>
-<p><em>최종 그래픽 (기존 보고서 4쪽)</em></p>
+<p><em>최종 그래픽</em></p>
 <h2>3. 핵심 코드</h2>
 <pre><code class="language-javascript">function setup() {
   createCanvas(400, 600);
@@ -72,8 +71,7 @@ function draw() {
   ellipse(290, 105, 15, 15);
 }
 </code></pre>
-<hr />
-<p>기존 제출 보고서를 바탕으로 웹 열람용 마크다운으로 재구성하였다.</p>
+
     </article>
   </main>
 </body>

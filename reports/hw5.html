@@ -11,7 +11,6 @@
     <nav>
       <a href="../index.html">← 아카이브</a>
       <a href="../assignment5/">작품 실행 ↗</a>
-      <a href="hw5.md">Markdown 원문</a>
       <a href="hw5.pdf" target="_blank" rel="noopener">원본 PDF 전체 보기 (15쪽) ↗</a>
     </nav>
     <article>
@@ -22,7 +21,7 @@
 <h2>1. 데이터와 시각화</h2>
 <p>9종류의 칵테일 레시피를 엑셀에 입력하여 CSV 데이터로 제작하였다. 각 파일에는 <code>ingredient</code>(재료 식별자), <code>amount</code>(용량) 열이 있다. 원의 면적은 총용량, 부채꼴의 각도는 재료의 용량 비율을 나타낸다. 동일한 재료는 모든 그래프에서 동일한 RGB 색상을 사용한다.</p>
 <p><img src="images/hw5-p01.png" alt="전체 데이터 시각화" /></p>
-<p><em>전체 데이터 시각화 (기존 보고서 1쪽)</em></p>
+<p><em>전체 데이터 시각화</em></p>
 <table>
 <thead>
 <tr>
@@ -126,11 +125,10 @@ let angle = TWO_PI * item.ml / c.total;
 </table>
 <p><code>push()</code>와 <code>translate()</code>로 원 중심을 기준으로 그린 뒤 <code>pop()</code>으로 복구한다. <code>drawCitrus()</code>는 큰 원과 작은 원, <code>cos()</code>·<code>sin()</code>을 이용한 45도 간격의 선 8개로 과일 단면을 표현한다.</p>
 <p><img src="images/hw5-p02.png" alt="마우스 호버에 따른 가니시 표시" /></p>
-<p><em>마우스 호버에 따른 가니시 표시 (기존 보고서 2쪽)</em></p>
+<p><em>마우스 호버에 따른 가니시 표시</em></p>
 <h2>6. 조작 방법</h2>
 <p>원형 그래프에 마우스를 올리면 칵테일별 가니시가 나타난다. P 키를 누르면 <code>saveCanvas()</code>를 통해 현재 화면을 <code>cocktail.jpg</code>로 저장한다.</p>
-<hr />
-<p>기존 제출 보고서를 바탕으로 웹 열람용 마크다운으로 재구성하였다.</p>
+
     </article>
   </main>
 </body>

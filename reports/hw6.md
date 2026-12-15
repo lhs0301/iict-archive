@@ -42,69 +42,66 @@ START CREATING으로 행성 제작을 시작하거나 MY UNIVERSE로 기존 개�
 
 ![시작 화면](images/hw6-p11.png)
 
-*시작 화면 (기존 보고서 11쪽)*
+*시작 화면*
 ### PAINT
 BASE로 기본색, PAINT로 표면 색상을 설정한다. 컬러피커와 브러시로 색칠하고 ERASER, EYEDROPPER, BLEND, UNDO, RESET을 활용한다. FINISH PLANET으로 다음 단계에 진입한다.
 
 ![행성 디자인 화면](images/hw6-p12.png)
 
-*행성 디자인 화면 (기존 보고서 12쪽)*
+*행성 디자인 화면*
 ### ATMOSPHERE
 Cloud, Rain, Snow, Thunder, Aurora의 5종 효과를 개별 토글로 켜거나 끌 수 있고 여러 효과를 동시에 적용할 수 있다.
 
 ![대기 효과](images/hw6-p13.png)
 
-*대기 효과 (기존 보고서 13쪽)*
+*대기 효과*
 ### DECORATION
 ASTEROIDS와 GLOW를 켜거나 끄고, NONE/THIN/THICK/DOUBLE 고리 종류, RGB/HEX 색상, LEFT/CENTER/RIGHT 기울기를 설정한다. LITTLE MOONS에서 최대 3개 위성의 크기와 색상을 지정한다.
 
 ![장식 메뉴](images/hw6-p14.png)
 
-*장식 메뉴 (기존 보고서 14쪽)*
+*장식 메뉴*
 ### NAME YOUR PLANET
 공백 제외 1~20자 이름을 지정하고 BASE COLOR, ATMOSPHERE, RING, MOONS 정보를 확인한다. BACK TO DESIGN으로 돌아가거나 LAUNCH MY PLANET으로 행성을 발사한다.
 
 ![이름 입력 및 발사](images/hw6-p15.png)
 
-*이름 입력 및 발사 (기존 보고서 15쪽)*
+*이름 입력 및 발사*
 ### MY UNIVERSE
 행성을 드래그해 배치하고 클릭하면 MY PLANET 상세 정보가 열린다. COLLECTION으로 목록을 보거나 SAVE MY UNIVERSE로 우주 이미지를 저장하고 CREATE NEW PLANET으로 새 행성을 만든다.
 
 ![개인 우주](images/hw6-p16.png)
 
-*개인 우주 (기존 보고서 16쪽)*
+*개인 우주*
 ### PLANET COLLECTION
 제작한 행성들을 카드로 표시하고 일련번호와 제작 날짜를 확인한다. 카드를 클릭하면 MY PLANET 상세 화면을 열 수 있다.
 
 ![행성 도감](images/hw6-p17.png)
 
-*행성 도감 (기존 보고서 17쪽)*
+*행성 도감*
 ### MY PLANET
 SIZE IN MY UNIVERSE와 TILT 슬라이더로 크기 및 기울기를 조절하며 변경 내용은 자동 저장된다. TAKE A PICTURE OF THE PLANET으로 PNG를 저장하고 DELETE PLANET으로 행성을 삭제할 수 있다.
 
 ![행성 상세 화면](images/hw6-p18.png)
 
-*행성 상세 화면 (기존 보고서 18쪽)*
+*행성 상세 화면*
 행성 데이터는 현재 브라우저에 저장된다. 브라우저 데이터를 삭제하면 사라질 수 있으며 다른 기기로 자동 이전되지 않는다.
 ## 5. 완성 및 배포
 기존 보고서에 기록한 배포 주소: [YOUNIVERSE GitHub Pages](https://lhs0301.github.io/youniverse/). 현재 포트폴리오의 작품 실행 링크는 상단에서 확인할 수 있다.
 
 ![태양계 행성 제작 예시](images/hw6-p20.png)
 
-*태양계 행성 제작 예시 (기존 보고서 20쪽)*
+*태양계 행성 제작 예시*
 
 ![태양계 행성 프로필](images/hw6-p21.png)
 
-*태양계 행성 프로필 (기존 보고서 21쪽)*
+*태양계 행성 프로필*
 
 ![창작 행성으로 구성한 우주](images/hw6-p22.png)
 
-*창작 행성으로 구성한 우주 (기존 보고서 22쪽)*
+*창작 행성으로 구성한 우주*
 
 ![창작 행성 프로필](images/hw6-p23.png)
 
-*창작 행성 프로필 (기존 보고서 23쪽)*
+*창작 행성 프로필*
 
----
-
-기존 제출 보고서를 바탕으로 웹 열람용 마크다운으로 재구성하였다.
