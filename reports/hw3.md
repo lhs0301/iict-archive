@@ -1,5 +1,7 @@
 # Assignment 3 — Button
 
+[원본 PDF 전체 보기 (13쪽)](hw3.pdf)
+
 ## Frozen Daiquiri Maker!
 
 과일을 선택하고 블렌딩한 뒤 잔에 따르는 과정을 구현한 인터랙티브 작품.

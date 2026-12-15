@@ -1,5 +1,7 @@
 # Assignment 6 — What If It Existed?
 
+[원본 PDF 전체 보기 (23쪽)](hw6.pdf)
+
 ## YOUNIVERSE
 
 직접 디자인한 픽셀아트 행성을 발사하고 나만의 우주에 배치하는 인터랙티브 웹 게임.

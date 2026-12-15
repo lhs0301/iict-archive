@@ -1,5 +1,7 @@
 # Assignment 2 — Random
 
+[원본 PDF 전체 보기 (13쪽)](hw2.pdf)
+
 ## Cocktail Generator!
 
 키보드 입력에 따라 잔, 음료, 가니시와 배경이 무작위로 변화하는 생성형 그래픽.

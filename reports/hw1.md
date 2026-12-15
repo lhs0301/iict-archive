@@ -1,5 +1,7 @@
 # Assignment 1 — Photo
 
+[원본 PDF 전체 보기 (4쪽)](hw1.pdf)
+
 ## Dirty Martini
 
 실제 더티 마티니 사진을 기본 도형과 색상으로 재구성한 그래픽.
