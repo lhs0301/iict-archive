@@ -1,4 +1,4 @@
-# ASSIGNMENT 01 / PICTURE
+# ASSIGNMENT 01 / PHOTO
 
 [원본 PDF 전체 보기 (4쪽)](hw1.pdf)
 
