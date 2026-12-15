@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cocktail Recipes!</title><link rel="stylesheet" href="../portfolio.css"></head><body><main><nav><a href="../index.html">← 아카이브</a><a href="../assignment5/">작품 실행 ↗</a><a href="hw5.md">Markdown 원문</a></nav><article><h1>Assignment 5 — Visualization</h1>
+<h2>Cocktail Recipes!</h2>
+<p>9종 칵테일 레시피의 재료 비율과 총용량을 원형 그래프로 표현한 데이터 시각화.</p>
+<p><a href="../assignment5/">작품 실행</a> · <a href="../index.html">포트폴리오</a></p>
+<h2>1. 데이터와 시각화</h2>
+<p>9종류의 칵테일 레시피를 엑셀에 입력하여 CSV 데이터로 제작하였다. 각 파일에는 <code>ingredient</code>(재료 식별자), <code>amount</code>(용량) 열이 있다. 원의 면적은 총용량, 부채꼴의 각도는 재료의 용량 비율을 나타낸다. 동일한 재료는 모든 그래프에서 동일한 RGB 색상을 사용한다.</p>
+<p><img src="images/hw5-p01.png" alt="전체 데이터 시각화" /></p>
+<p><em>전체 데이터 시각화 (기존 보고서 1쪽)</em></p>
+<table>
+<thead>
+<tr>
+  <th>칵테일</th>
+  <th>레시피 데이터 (mL)</th>
+  <th style="text-align:right">총용량</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Aperol Spritz</td>
+  <td>Prosecco 90, Aperol 60, Soda 30</td>
+  <td style="text-align:right">180</td>
+</tr>
+<tr>
+  <td>Bloody Mary</td>
+  <td>Vodka 45, Tomato Juice 90, Lemon Juice 15</td>
+  <td style="text-align:right">150</td>
+</tr>
+<tr>
+  <td>Cosmopolitan</td>
+  <td>Vodka 40, Cointreau 15, Lime Juice 15, Cranberry Juice 30</td>
+  <td style="text-align:right">100</td>
+</tr>
+<tr>
+  <td>Espresso Martini</td>
+  <td>Vodka 60, Kahlua 15, Espresso 30</td>
+  <td style="text-align:right">105</td>
+</tr>
+<tr>
+  <td>Long Island Iced Tea</td>
+  <td>White Rum 15, Vodka 15, Gin 15, Cointreau 15, Sweet &amp; Sour Mix 30, Cola 60</td>
+  <td style="text-align:right">150</td>
+</tr>
+<tr>
+  <td>Margarita</td>
+  <td>Tequila 50, Cointreau 20, Lime Juice 15</td>
+  <td style="text-align:right">85</td>
+</tr>
+<tr>
+  <td>Mojito</td>
+  <td>White Rum 45, Lime Juice 20, Soda 90</td>
+  <td style="text-align:right">155</td>
+</tr>
+<tr>
+  <td>Piña Colada</td>
+  <td>White Rum 50, Coconut Cream 30, Pineapple Juice 50</td>
+  <td style="text-align:right">130</td>
+</tr>
+<tr>
+  <td>Tequila Sunrise</td>
+  <td>Tequila 45, Orange Juice 90, Grenadine 15</td>
+  <td style="text-align:right">150</td>
+</tr>
+</tbody>
+</table>
+<h2>2. 데이터 구조</h2>
+<p><code>tables</code> 배열에 CSV 원본 데이터를 저장하고, <code>cocktails</code> 객체 배열에 이름, 가니시, 재료, 총용량, 중심 좌표를 저장한다. <code>recipes</code>에는 9종의 이름, CSV 파일명, 가니시 종류, 중심 좌표를 지정한다. <code>ingredientName</code>과 <code>ingredientColor</code> 객체에는 20종의 재료 이름 및 RGB 값이 매핑되어 있다.</p>
+<h2>3. 데이터 로드 및 처리</h2>
+<p><code>preload()</code>에서 <code>for...of</code>와 <code>loadTable()</code>을 사용하여 <code>recipes/</code>의 CSV를 읽고 헤더를 열 이름으로 인식한다. <code>setup()</code>에서는 1300×780 캔버스를 생성하고 이중 반복문으로 <code>getString()</code>과 <code>getNum()</code>을 사용해 재료 이름과 용량을 가져온다. 양수인 용량을 <code>ingredients</code>에 저장하며 <code>total</code>과 <code>maxVolume</code>을 계산한다.</p>
+<h2>4. 원의 크기와 부채꼴 각도</h2>
+<pre><code class="language-javascript">cocktail.r = maxRadius * sqrt(cocktail.total / maxVolume);
+let angle = TWO_PI * item.ml / c.total;
+</code></pre>
+<p>최대 반지름은 85이며, 총용량 비율의 제곱근을 반지름에 적용하여 원의 <strong>면적</strong>이 총용량에 비례하도록 한다. <code>drawCocktail(c)</code>에서는 <code>-HALF_PI</code>에서 시작하여 재료별 색상으로 <code>arc(..., PIE)</code>를 그리고 <code>start += angle</code>로 다음 부채꼴의 시작 각도를 갱신한다. <code>draw()</code>에서 짙은 회색 배경과 9개의 그래프, 컬러키를 그린다. 각 원의 아래에 이름과 총용량을 표시한다.</p>
+<h2>5. 컬러키와 가니시</h2>
+<p><code>drawIngredientColor()</code>는 <code>for...in</code>으로 재료별 색상을 순회하여 화면 오른쪽에 원형 색상 표시와 영문 이름을 30픽셀 간격으로 배치한다. <code>dist(mouseX, mouseY, c.x, c.y) &lt;= c.r</code>이면 <code>drawGarnish()</code>가 실행된다.</p>
+<table>
+<thead>
+<tr>
+  <th>가니시</th>
+  <th>구현</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Lemon / Orange / Lime</td>
+  <td><code>drawCitrus()</code>로 과일 단면</td>
+</tr>
+<tr>
+  <td>Mint &amp; Lime</td>
+  <td>여러 타원으로 민트 잎과 라임</td>
+</tr>
+<tr>
+  <td>Cherry</td>
+  <td>선과 원으로 줄기와 열매</td>
+</tr>
+<tr>
+  <td>Coffee</td>
+  <td>반복문으로 원두 3개와 홈</td>
+</tr>
+<tr>
+  <td>Celery</td>
+  <td>굵은 선과 타원으로 줄기와 잎</td>
+</tr>
+<tr>
+  <td>Lemon Twist</td>
+  <td><code>arc()</code>와 <code>noFill()</code>로 레몬 껍질</td>
+</tr>
+</tbody>
+</table>
+<p><code>push()</code>와 <code>translate()</code>로 원 중심을 기준으로 그린 뒤 <code>pop()</code>으로 복구한다. <code>drawCitrus()</code>는 큰 원과 작은 원, <code>cos()</code>·<code>sin()</code>을 이용한 45도 간격의 선 8개로 과일 단면을 표현한다.</p>
+<p><img src="images/hw5-p02.png" alt="마우스 호버에 따른 가니시 표시" /></p>
+<p><em>마우스 호버에 따른 가니시 표시 (기존 보고서 2쪽)</em></p>
+<h2>6. 조작 방법</h2>
+<p>원형 그래프에 마우스를 올리면 칵테일별 가니시가 나타난다. P 키를 누르면 <code>saveCanvas()</code>를 통해 현재 화면을 <code>cocktail.jpg</code>로 저장한다.</p>
+<hr />
+<p>기존 제출 보고서를 바탕으로 웹 열람용 마크다운으로 재구성하였다.</p>
+</article></main></body></html>

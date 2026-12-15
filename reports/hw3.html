@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Frozen Daiquiri Maker!</title><link rel="stylesheet" href="../portfolio.css"></head><body><main><nav><a href="../index.html">← 아카이브</a><a href="../assignment3/">작품 실행 ↗</a><a href="hw3.md">Markdown 원문</a></nav><article><h1>Assignment 3 — Button</h1>
+<h2>Frozen Daiquiri Maker!</h2>
+<p>과일을 선택하고 블렌딩한 뒤 잔에 따르는 과정을 구현한 인터랙티브 작품.</p>
+<p><a href="../assignment3/">작품 실행</a> · <a href="../index.html">포트폴리오</a></p>
+<h2>1. 작품 소개</h2>
+<p>딸기, 망고, 복숭아 중 하나를 고르고 블렌더에 넣어 블렌딩한 뒤 마티니 잔에 따르는 과정을 구현했다.</p>
+<p><img src="images/hw3-p03.png" alt="시작 화면" /></p>
+<p><em>시작 화면 (기존 보고서 3쪽)</em></p>
+<h2>2. 기본 설정 및 상태 변수</h2>
+<p><code>preload()</code>에서 Orbitron 폰트를 불러오고 <code>setup()</code>에서 700×600 캔버스를 생성한다. 진갈색 벽과 연갈색 테이블, 마티니 잔 및 블렌더를 기본 도형으로 그린다.</p>
+<table>
+<thead>
+<tr>
+  <th>변수</th>
+  <th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>fruitType</code></td>
+  <td>0: 없음, 1: 딸기, 2: 망고, 3: 복숭아</td>
+</tr>
+<tr>
+  <td><code>isBlended</code></td>
+  <td>블렌딩 전 false / 후 true</td>
+</tr>
+<tr>
+  <td><code>cocktailReady</code></td>
+  <td>잔에 따르기 전 false / 후 true</td>
+</tr>
+<tr>
+  <td><code>drinkR/G/B</code></td>
+  <td>블렌더와 잔 내부 음료의 색상 (초기 225, 225, 215)</td>
+</tr>
+</tbody>
+</table>
+<h2>3. 과일 선택</h2>
+<p><code>dist()</code>로 마우스와 각 과일 중심 사이 거리를 계산한다. 마우스가 가까워지면 반투명 원형 후광을 표시하고, 클릭한 과일은 원형 외곽선으로 선택 상태를 표시한다. 블렌딩 전에는 선택된 과일 색의 조각이 블렌더 속에 나타난다. 딸기, 망고, 복숭아 아이콘은 삼각형, 타원, 원 등의 기본 도형으로 구현한다.</p>
+<p><img src="images/hw3-p05.png" alt="선택한 과일 조각" /></p>
+<p><em>선택한 과일 조각 (기존 보고서 5쪽)</em></p>
+<p><img src="images/hw3-p07.png" alt="마우스 오버 후광" /></p>
+<p><em>마우스 오버 후광 (기존 보고서 7쪽)</em></p>
+<p><img src="images/hw3-p08.png" alt="과일 선택 표시" /></p>
+<p><em>과일 선택 표시 (기존 보고서 8쪽)</em></p>
+<h2>4. BLEND 버튼과 블렌더</h2>
+<p><code>mouseX</code>, <code>mouseY</code>가 버튼 범위에 포함되는지 검사하고 과일이 선택되어 있을 때 <code>isBlended = true</code>로 변경한다. 버튼은 기본 진한 빨강, 호버 시 연한 빨강, 완료 시 초록으로 바뀌며 텍스트는 BLEND에서 DONE!으로 변경된다. 과일 종류에 따라 음료 색상은 딸기 (230, 75, 90), 망고 (245, 185, 55), 복숭아 (245, 155, 140)로 설정된다.
+블렌딩이 완료되면 블렌더 호버 시 색이 밝아지고, 잔에 따르기 전에는 POUR!가 표시된다. 블렌더를 클릭하면 <code>cocktailReady = true</code>가 되어 잔 안에 음료가 나타난다.</p>
+<p><img src="images/hw3-p06.png" alt="BLEND 버튼 상태 변화" /></p>
+<p><em>BLEND 버튼 상태 변화 (기존 보고서 6쪽)</em></p>
+<p><img src="images/hw3-p04.png" alt="블렌더 호버와 POUR!" /></p>
+<p><em>블렌더 호버와 POUR! (기존 보고서 4쪽)</em></p>
+<p><img src="images/hw3-p13.png" alt="완성된 칵테일" /></p>
+<p><em>완성된 칵테일 (기존 보고서 13쪽)</em></p>
+<h2>5. 조작 방법</h2>
+<table>
+<thead>
+<tr>
+  <th>입력</th>
+  <th>기능</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>과일 클릭</td>
+  <td>과일 선택 (블렌딩 전)</td>
+</tr>
+<tr>
+  <td>BLEND 클릭</td>
+  <td>블렌딩 및 음료 색상 변경</td>
+</tr>
+<tr>
+  <td>블렌더 클릭</td>
+  <td>완성된 음료를 잔에 따르기</td>
+</tr>
+<tr>
+  <td>R</td>
+  <td>과일, 블렌딩, 완성 상태와 음료 색상 초기화</td>
+</tr>
+<tr>
+  <td>P</td>
+  <td>현재 화면 JPG 저장</td>
+</tr>
+</tbody>
+</table>
+<p><code>mousePressed()</code>에서 클릭 위치와 상태를 확인하고, <code>keyPressed()</code>에서 초기화 및 이미지 저장을 처리한다.</p>
+<hr />
+<p>기존 제출 보고서를 바탕으로 웹 열람용 마크다운으로 재구성하였다.</p>
+</article></main></body></html>
